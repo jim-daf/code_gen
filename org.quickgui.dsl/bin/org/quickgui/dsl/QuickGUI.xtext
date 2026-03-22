@@ -1,0 +1,99 @@
+grammar org.quickgui.dsl.QuickGUI with org.eclipse.xtext.common.Terminals
+
+generate quickGUI "http://www.quickgui.org/dsl/QuickGUI"
+
+/* ===== Top-Level Rule ===== */
+
+Program:
+    window=Window;
+
+/* ===== Window ===== */
+
+Window:
+    'window' title=STRING size=SizeClause? '{'
+        elements+=Element*
+    '}';
+
+SizeClause:
+    'size' '(' width=INT ',' height=INT ')';
+
+/* ===== Elements (anything that can appear inside a window or panel) ===== */
+
+Element:
+    Label | Button | TextField | TextArea |
+    CheckBox | ComboBox | Slider | Separator |
+    Panel | WhenRule;
+
+/* ===== Widgets ===== */
+
+Label:
+    'label' text=STRING;
+
+Button:
+    'button' text=STRING;
+
+TextField:
+    'textField' name=STRING columns=ColumnsClause?;
+
+TextArea:
+    'textArea' name=STRING rows=RowsClause? cols=ColsClause?;
+
+CheckBox:
+    'checkBox' text=STRING;
+
+ComboBox:
+    'comboBox' name=STRING items=ItemsClause;
+
+Slider:
+    'slider' name=STRING range=RangeClause value=ValueClause;
+
+Separator:
+    {Separator} 'separator';
+
+/* ===== Panel (nested container) ===== */
+
+Panel:
+    'panel' title=STRING '{'
+        elements+=Element*
+    '}';
+
+/* ===== Behavioral Rules ===== */
+
+WhenRule:
+    'when' target=STRING 'changes' '{'
+        classify=ClassifyBlock
+        onBlocks+=OnBlock*
+    '}';
+
+ClassifyBlock:
+    'classify' '{'
+        entries+=ClassifyEntry+
+    '}';
+
+ClassifyEntry:
+    range=RangeClause '->' category=STRING;
+
+OnBlock:
+    'on' category=STRING 'show' '{'
+        elements+=Element*
+    '}';
+
+/* ===== Attribute Clauses ===== */
+
+ColumnsClause:
+    'columns' '(' value=INT ')';
+
+RowsClause:
+    'rows' '(' value=INT ')';
+
+ColsClause:
+    'cols' '(' value=INT ')';
+
+ItemsClause:
+    'items' '(' items+=STRING (',' items+=STRING)* ')';
+
+RangeClause:
+    'range' '(' min=INT ',' max=INT ')';
+
+ValueClause:
+    'value' '(' value=INT ')';

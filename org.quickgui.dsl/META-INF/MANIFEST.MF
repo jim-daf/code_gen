@@ -1,0 +1,28 @@
+Manifest-Version: 1.0
+Automatic-Module-Name: org.quickgui.dsl
+Bundle-ManifestVersion: 2
+Bundle-Name: org.quickgui.dsl
+Bundle-Vendor: My Company
+Bundle-Version: 1.0.0.qualifier
+Bundle-SymbolicName: org.quickgui.dsl; singleton:=true
+Bundle-ActivationPolicy: lazy
+Require-Bundle: org.eclipse.xtext,
+ org.eclipse.xtext.xbase,
+ org.eclipse.equinox.common;bundle-version="3.19.0",
+ org.eclipse.emf.ecore,
+ org.eclipse.xtext.xbase.lib;bundle-version="2.42.0",
+ org.eclipse.emf.common,
+ org.antlr.runtime;bundle-version="[3.2.0,3.2.1)"
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: org.quickgui.dsl.serializer,
+ org.quickgui.dsl.parser.antlr.internal,
+ org.quickgui.dsl,
+ org.quickgui.dsl.validation,
+ org.quickgui.dsl.parser.antlr,
+ org.quickgui.dsl.scoping,
+ org.quickgui.dsl.quickGUI.impl,
+ org.quickgui.dsl.generator,
+ org.quickgui.dsl.services,
+ org.quickgui.dsl.quickGUI,
+ org.quickgui.dsl.quickGUI.util
+Import-Package: org.apache.log4j
